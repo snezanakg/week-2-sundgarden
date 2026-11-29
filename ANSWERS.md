@@ -213,3 +213,76 @@ SonarQube found **5 maintainability issues** (4 Low and 1 Medium). Some examples
 - Using a deprecated Sentry function.
 
 In the end, the scans worked, the Quality Gate passed, and I learned more about authentication, scanner configuration, and code quality.
+
+
+---
+
+# Week 13 — React Frontend for Library API
+
+## Exercise 1 — React and TypeScript Setup
+I created a React project using Vite and TypeScript.
+
+I installed the dependencies and started the frontend. The application opened correctly in my browser.
+
+Screenshot:(week13-screenshots/react+vite-exc1.png)
+
+## Exercise 2 — Axios and CORS
+I installed Axios to connect React to my backend API.
+
+I also added CORS to Express so the frontend could communicate with the backend.
+
+I tested the connection, and it worked.
+
+
+## Exercise 3 — Display Books
+I used Axios to get the books from my database.
+
+React displays the book titles, authors, genres, and publication years.
+
+I also added a counter showing the total number of books.
+
+Screenshot:(week13-screenshots/exercise-02-03-books.png)
+
+## Exercise 4 — Add Book with Zod Validation
+I created a form to add new books.
+
+I used Zod to check the information before sending it to the backend.
+
+I tested an empty title and got a validation error.
+
+I also added a new book successfully.
+
+Screenshots:(week13-screenshots/exercise-04-validation.png)(week13-screenshots/exercise-04-success-all-books.png)
+
+## Exercise 5 — Delete Book with Confirmation
+I added a Delete button to each book.
+
+Before deleting, the application asks for confirmation.
+
+I tested Cancel and OK. The book was deleted only when I confirmed.
+
+The book list updated automatically.
+
+Screenshots:(week13-screenshots/exercise-05-delete-success.png)(week13-screenshots/exercise-05-delete-confirmation.png)
+
+## Exercise 6 — Edit Book with PUT
+I added an Edit button and created an edit form.
+
+The form shows the book's current information.
+
+I changed the title, genre, and year and saved the changes using PUT.
+
+The updated information appeared in the book list.
+
+Screenshots:(week13-screenshots/exercise-06-edit-success.png)(week13-screenshots/exercise-06-edit-form.png)
+
+## Problems and Solutions
+I had a few small problems during this assignment.
+
+At first, I ran some commands in the wrong folder. I fixed this by opening the correct project.
+
+I also had two TypeScript errors because I placed a function in the wrong part of my code. After fixing it, the build passed.
+
+I had some problems with Git commands, but I fixed them and pushed my work to GitHub.
+
+In the end, all six exercises worked, and I learned how to connect React to my backend and manage books using an API.

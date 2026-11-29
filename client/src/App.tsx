@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { getBooks, type Book } from "./api";
+import { getBooks, deleteBook, type Book } from "./api";
 import AddBookForm from "./AddBookForm";
 import "./App.css";
 
@@ -45,6 +45,24 @@ function App() {
     }
   }
 
+async function handleDelete(book: Book) {
+  const confirmed = window.confirm(
+    `Are you sure you want to delete "${book.title}"?`
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+    await deleteBook(book.id);
+    await refreshBooks();
+  } catch {
+    setError("Could not delete the book.");
+  }
+}
+
+
   return (
     <main>
       <h1>Library Book Manager</h1>
@@ -64,8 +82,16 @@ function App() {
           ) : (
             <ul>
               {books.map((book) => (
-                <li key={book.id}>
-                  <h3>{book.title}</h3>
+            
+<li key={book.id}>
+  <h3>{book.title}</h3>
+  <button
+    type="button"
+    onClick={() => void handleDelete(book)}
+  >
+    Delete
+  </button>
+   
                   <p>
                     <strong>Author:</strong>{" "}
                     {book.author?.name ?? "Unknown author"}

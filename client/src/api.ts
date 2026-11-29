@@ -32,3 +32,9 @@ export async function getBooks(): Promise<Book[]> {
 const response = await api.get<Book[]>("/books");
 return response.data;
 }
+
+
+export async function deleteBook(id: number): Promise<void> {
+  await api.delete(`/books/${id}`);
+}
+

@@ -38,3 +38,18 @@ export async function deleteBook(id: number): Promise<void> {
   await api.delete(`/books/${id}`);
 }
 
+
+export interface UpdateBook {
+  title: string;
+  genre: string | null;
+  published_year: number | null;
+}
+
+export async function updateBook(
+  id: number,
+  book: UpdateBook
+): Promise<void> {
+  await api.put(`/books/${id}`, book);
+}
+
+

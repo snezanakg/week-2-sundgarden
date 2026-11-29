@@ -8,9 +8,16 @@ import { ForeignKeyConstraintError } from "sequelize";
 import Author from "./models/Author.js";
 import Member from "./models/Member.js";
 import Loan from "./models/Loan.js";
+import cors from "cors";
 dotenv.config();
 
 const app = express();
+
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+  })
+);
 
 app.use(express.json());
 

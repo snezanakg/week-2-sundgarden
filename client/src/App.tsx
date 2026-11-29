@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { getBooks, type Book } from "./api";
+import AddBookForm from "./AddBookForm";
 import "./App.css";
 
 function App() {
@@ -33,10 +34,23 @@ function App() {
     };
   }, []);
 
+  // Reload the books after a new book is added
+  async function refreshBooks() {
+    try {
+      const data = await getBooks();
+      setBooks(data);
+      setError(null);
+    } catch {
+      setError("Could not refresh books from the API.");
+    }
+  }
+
   return (
     <main>
       <h1>Library Book Manager</h1>
       <p>Manage books from our library database.</p>
+
+      <AddBookForm onAdded={refreshBooks} />
 
       {loading && <p>Loading books...</p>}
       {error && <p role="alert">{error}</p>}

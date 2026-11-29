@@ -16,6 +16,18 @@ export interface Book {
   } | null;
 }
 
+export interface NewBook {
+  title: string;
+  genre?: string | null;
+  published_year?: number | null;
+  author_id?: number | null;
+}
+
+export async function addBook(book: NewBook): Promise<void> {
+  await api.post("/books", book);
+}
+
+
 export async function getBooks(): Promise<Book[]> {
 const response = await api.get<Book[]>("/books");
 return response.data;

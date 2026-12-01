@@ -54,9 +54,66 @@ it('returns Cloudberry Parfait by id 4', async () => {
 
 }); // Closes Exercise E1
 
+
 describe('E2 · POST /api/menu', () => {
-  it.todo('creates a dish and returns 201')
+  it('creates a dish and returns 201', async () => {
+    // Arrange
+    const newDish = {
+      name: 'Tomato Soup',
+      price: 95,
+      category: 'STARTER',
+    };
+
+    // Act
+    const res = await request(app)
+      .post('/api/menu')
+      .send(newDish);
+
+    // Assert
+    expect(res.status).toBe(201);
+    expect(res.body).toMatchObject({
+      id: 5,
+      name: 'Tomato Soup',
+      price: 95,
+      category: 'STARTER',
+      vegetarian: false,
+    });
+
+    expect(() => DishSchema.parse(res.body)).not.toThrow();
+
+    // Check that the new dish was saved
+    const list = await request(app).get('/api/menu');
+
+    expect(list.status).toBe(200);
+    expect(list.body).toHaveLength(5);
+  });
 });
+
+it.each([
+  ['negative price', { price: -10 }, 'price'],
+  ['price as text', { price: '210' }, 'price'],
+  ['decimal price', { price: 210.5 }, 'price'],
+  ['unknown category', { category: 'SNACK' }, 'category'],
+  ['empty name', { name: '   ' }, 'name'],
+])('rejects %s with 400', async (_testName, changes, field) => {
+  // Arrange
+  const dish = {
+    name: 'Tomato Soup',
+    price: 95,
+    category: 'STARTER',
+    ...changes,
+  };
+
+  // Act
+  const res = await request(app)
+    .post('/api/menu')
+    .send(dish);
+
+  // Assert
+  expect(res.status).toBe(400);
+  expect(res.body.issues).toHaveProperty(field);
+});
+
 
 describe('E3 · GET /api/menu with filters', () => {
   it.todo('filters by category')

@@ -4,3 +4,5 @@ backend/firebaseServiceAccountKey.json
 dist/
 .env.*
 !.env.example
+.env
+*serviceAccountKey*.json

@@ -20,14 +20,44 @@ describe('E1 · GET /api/menu', () => {
     expect(() => z.array(DishSchema).parse(res.body)).not.toThrow()
   })
 
-  it.todo('returns one dish by id')
-  it.todo('returns 404 for an id that does not exist')
-})
+
+it('returns Cloudberry Parfait by id 4', async () => {
+  // Arrange
+  const id = 4;
+
+  // Act
+  const res = await request(app).get(`/api/menu/${id}`);
+
+  // Assert
+  expect(res.status).toBe(200);
+  expect(res.body).toMatchObject({
+    id: 4,
+    name: 'Cloudberry Parfait',
+    price: 125,
+    category: 'DESSERT',
+    vegetarian: true,
+  });
+  expect(() => DishSchema.parse(res.body)).not.toThrow();
+});
+
+  it.each(['99', 'abc', '0'])(
+    'returns 404 for unknown id %s',
+    async (id) => {
+      // Act
+      const res = await request(app).get(`/api/menu/${id}`);
+
+      // Assert
+      expect(res.status).toBe(404);
+      expect(res.body.error).toEqual(expect.any(String));
+    }
+  );
+
+}); // Closes Exercise E1
 
 describe('E2 · POST /api/menu', () => {
   it.todo('creates a dish and returns 201')
-})
+});
 
 describe('E3 · GET /api/menu with filters', () => {
   it.todo('filters by category')
-})
+});

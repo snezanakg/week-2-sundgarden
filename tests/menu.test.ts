@@ -115,6 +115,64 @@ it.each([
 });
 
 
+
 describe('E3 · GET /api/menu with filters', () => {
-  it.todo('filters by category')
+  it('filters by category MAIN', async () => {
+    // Act
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ category: 'MAIN' });
+
+    // Assert
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(2);
+    expect(res.body.every(
+      (dish: { category: string }) => dish.category === 'MAIN'
+    )).toBe(true);
+    expect(() => z.array(DishSchema).parse(res.body)).not.toThrow();
+  });
+
+  it('returns only vegetarian dishes', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ vegetarian: 'true' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(2);
+    expect(res.body.every(
+      (dish: { vegetarian: boolean }) => dish.vegetarian === true
+    )).toBe(true);
+  });
+
+  it('combines category and vegetarian filters', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ category: 'MAIN', vegetarian: 'true' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(1);
+    expect(res.body[0].name).toBe('Mushroom Risotto');
+    expect(() => DishSchema.parse(res.body[0])).not.toThrow();
+  });
+
+  it('returns an empty list when nothing matches', async () => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ category: 'DESSERT', vegetarian: 'false' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([]);
+  });
+
+  it.each([
+    ['category', 'SNACK'],
+    ['vegetarian', 'yes'],
+  ])('rejects invalid %s filter', async (field, value) => {
+    const res = await request(app)
+      .get('/api/menu')
+      .query({ [field]: value });
+
+    expect(res.status).toBe(400);
+    expect(res.body.issues).toHaveProperty(field);
+  });
 });
